@@ -40,8 +40,8 @@ api.interceptors.response.use(
   (error: AxiosError<{ error?: { message?: string; details?: unknown } }>) => {
     if (error.response?.status === 401 && tokenStore.get()) {
       tokenStore.clear();
-      if (!window.location.pathname.startsWith('/admin/login')) {
-        window.location.href = '/admin/login';
+      if (!window.location.pathname.startsWith('/login')) {
+        window.location.href = '/login';
       }
     }
     return Promise.reject(error);

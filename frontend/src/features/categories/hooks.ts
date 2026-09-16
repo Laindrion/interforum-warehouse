@@ -8,7 +8,9 @@ export const categoryKeys = {
   detail: (id: number) => ['categories', 'detail', id] as const,
 };
 
-export function useCategories(params: { search?: string; page?: number; limit?: number } = {}) {
+export function useCategories(
+  params: { search?: string; temporary?: 'true' | 'false'; page?: number; limit?: number } = {}
+) {
   return useQuery({
     queryKey: categoryKeys.list(params),
     queryFn: () => categoriesApi.list(params),

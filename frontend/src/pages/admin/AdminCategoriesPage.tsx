@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Plus, Pencil, Trash2, Layers } from 'lucide-react';
+import { Plus, Pencil, Trash2, Layers, Clock } from 'lucide-react';
 import { useCategories, useCategoryMutations } from '@/features/categories/hooks';
 import { useDebounce } from '@/hooks/useDebounce';
 import { Button } from '@/components/ui/button';
@@ -118,7 +118,16 @@ export function AdminCategoriesPage() {
                       <LazyImage src={category.image} alt={category.name} className="h-full w-full" />
                     </div>
                   </TableCell>
-                  <TableCell className="font-medium">{category.name}</TableCell>
+                  <TableCell className="font-medium">
+                    <span className="flex items-center gap-2">
+                      {category.name}
+                      {category.isTemporary && (
+                        <Badge variant="warning" className="gap-1">
+                          <Clock className="h-3 w-3" /> Врем.
+                        </Badge>
+                      )}
+                    </span>
+                  </TableCell>
                   <TableCell className="hidden max-w-xs truncate text-muted-foreground md:table-cell">
                     {category.description || '—'}
                   </TableCell>

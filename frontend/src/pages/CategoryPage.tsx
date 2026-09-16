@@ -1,4 +1,4 @@
-import { useParams, Link } from 'react-router-dom';
+import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { ChevronLeft } from 'lucide-react';
 import { useCategory } from '@/features/categories/hooks';
 import { FurnitureBrowser } from '@/components/shared/FurnitureBrowser';
@@ -11,14 +11,27 @@ export function CategoryPage() {
   const categoryId = Number(id);
   const { data: category, isLoading, isError } = useCategory(categoryId);
 
+  const navigate = useNavigate();
+  const location = useLocation();
+  // If the user arrived from a list/search, go BACK in history so their search
+  // text and scroll position are exactly restored. Otherwise go to the home page.
+  const goBack = () => {
+    if ((location.state as { fromList?: boolean } | null)?.fromList) {
+      navigate(-1);
+    } else {
+      navigate('/');
+    }
+  };
+
   return (
     <div className="space-y-8">
-      <Link
-        to="/"
+      <button
+        type="button"
+        onClick={goBack}
         className="inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
       >
-        <ChevronLeft className="h-4 w-4" /> Все категории
-      </Link>
+        <ChevronLeft className="h-4 w-4" /> Назад
+      </button>
 
       <div className="flex items-center gap-5">
         {isLoading ? (

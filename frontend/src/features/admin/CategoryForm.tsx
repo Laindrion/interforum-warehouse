@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { Checkbox } from '@/components/ui/checkbox';
 import { LazyImage } from '@/components/shared/LazyImage';
 import { useCategoryMutations } from '@/features/categories/hooks';
 import { useToast } from '@/components/ui/toast';
@@ -26,6 +27,7 @@ export function CategoryForm({ category, onSuccess, onCancel }: CategoryFormProp
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(category?.image ?? null);
   const [removeImage, setRemoveImage] = useState(false);
+  const [isTemporary, setIsTemporary] = useState(category?.isTemporary ?? false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const isEdit = !!category;
@@ -62,6 +64,7 @@ export function CategoryForm({ category, onSuccess, onCancel }: CategoryFormProp
     fd.append('description', description.trim());
     if (imageFile) fd.append('image', imageFile);
     if (isEdit && removeImage) fd.append('removeImage', 'true');
+    fd.append('isTemporary', String(isTemporary));
 
     try {
       if (isEdit) {
@@ -119,6 +122,14 @@ export function CategoryForm({ category, onSuccess, onCancel }: CategoryFormProp
           </div>
         </div>
       </div>
+
+      <Checkbox
+        id="cat-temporary"
+        checked={isTemporary}
+        onChange={(e) => setIsTemporary(e.target.checked)}
+        label="Временное хранение"
+        description="Такие категории показываются отдельным блоком внизу главной страницы."
+      />
 
       <div className="flex justify-end gap-2 pt-2">
         <Button type="button" variant="outline" onClick={onCancel} disabled={isPending}>

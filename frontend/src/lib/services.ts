@@ -22,7 +22,7 @@ export const authApi = {
 
 // ---------- Categories ----------
 export const categoriesApi = {
-  list: (params: { search?: string; page?: number; limit?: number } = {}) =>
+  list: (params: { search?: string; temporary?: 'true' | 'false'; page?: number; limit?: number } = {}) =>
     api.get<Paginated<Category>>('/categories', { params }).then((r) => r.data),
   options: (search?: string) =>
     api.get<{ data: CategoryOption[] }>('/categories/options', { params: { search } }).then((r) => r.data.data),
