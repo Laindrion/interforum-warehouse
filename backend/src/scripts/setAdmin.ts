@@ -3,7 +3,7 @@ import { authService } from '../services/auth.service';
 
 const [, , username, password] = process.argv;
 
-async function run() {
+async function run(): Promise<void> {
   if (!username || !password) {
     console.error('Использование: npm run set-admin -- <логин> <пароль>');
     process.exit(1);
@@ -23,7 +23,7 @@ async function run() {
   await sequelize.close();
 }
 
-run().catch((e) => {
-  console.error('❌', e);
+run().catch((err) => {
+  console.error('❌', err);
   process.exit(1);
 });

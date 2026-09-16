@@ -4,9 +4,10 @@ import { asyncHandler } from '../utils/asyncHandler';
 
 export const categoryController = {
   list: asyncHandler(async (req: Request, res: Response) => {
-    const { search, page, limit, withCounts } = req.query as Record<string, unknown>;
+    const { search, page, limit, withCounts, temporary } = req.query as Record<string, unknown>;
     const result = await categoryService.list({
       search: search as string | undefined,
+      temporary: temporary as 'true' | 'false' | undefined,
       page: page as number | undefined,
       limit: limit as number | undefined,
       withCounts: withCounts as boolean | undefined,

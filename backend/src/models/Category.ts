@@ -6,6 +6,8 @@ export class Category extends Model<InferAttributes<Category>, InferCreationAttr
   declare name: string;
   declare description: CreationOptional<string | null>;
   declare image: CreationOptional<string | null>;
+  // "Временное хранение" — categories shown separately at the bottom of the home page.
+  declare isTemporary: CreationOptional<boolean>;
   declare createdAt: CreationOptional<Date>;
   declare updatedAt: CreationOptional<Date>;
   declare deletedAt: CreationOptional<Date | null>;
@@ -32,6 +34,11 @@ Category.init(
     image: {
       type: DataTypes.STRING,
       allowNull: true,
+    },
+    isTemporary: {
+      type: DataTypes.BOOLEAN,
+      allowNull: false,
+      defaultValue: false,
     },
     createdAt: DataTypes.DATE,
     updatedAt: DataTypes.DATE,

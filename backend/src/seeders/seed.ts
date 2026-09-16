@@ -75,7 +75,13 @@ async function seed(reset: boolean): Promise<void> {
   const categoryCount = await Category.count();
   if (categoryCount === 0) {
     for (const cat of CATEGORIES) {
-      const category = await Category.create({ name: cat.name, description: cat.description });
+      // Mark the last two categories as temporary storage, to demo the feature.
+      const isTemporary = CATEGORIES.indexOf(cat) >= CATEGORIES.length - 2;
+      const category = await Category.create({
+        name: cat.name,
+        description: cat.description,
+        isTemporary,
+      });
 
       const itemsToCreate = 4 + Math.floor(Math.random() * 5);
       for (let i = 0; i < itemsToCreate; i++) {

@@ -10,6 +10,7 @@ export function serializeCategory(category: CategoryWithCount) {
     name: category.name,
     description: category.description ?? null,
     image: storage.publicUrl(category.image),
+    isTemporary: category.isTemporary ?? false,
     furnitureCount: category.furnitureCount ?? 0,
     createdAt: category.createdAt,
     updatedAt: category.updatedAt,

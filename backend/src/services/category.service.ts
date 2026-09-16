@@ -13,14 +13,18 @@ import type {
 export class CategoryService {
   async list(query: {
     search?: string;
+    temporary?: 'true' | 'false';
     page?: number;
     limit?: number;
     withCounts?: boolean;
     paginate?: boolean;
   }) {
     const pagination = query.paginate === false ? undefined : parsePagination(query, { limit: 20 });
+    const temporary =
+      query.temporary === undefined ? undefined : query.temporary === 'true';
     const { rows, count } = await categoryRepository.findAllWithCounts({
       search: query.search,
+      temporary,
       pagination,
     });
     const data = rows.map(serializeCategory);
@@ -49,6 +53,7 @@ export class CategoryService {
       name: input.name,
       description: input.description || null,
       image: input.image ?? null,
+      isTemporary: input.isTemporary ?? false,
     });
 
     await auditRepository.record({
@@ -81,6 +86,7 @@ export class CategoryService {
     const updates: Record<string, unknown> = {};
     if (input.name !== undefined) updates.name = input.name;
     if (input.description !== undefined) updates.description = input.description || null;
+    if (input.isTemporary !== undefined) updates.isTemporary = input.isTemporary;
 
     const oldImage = category.image;
     if (input.image) {

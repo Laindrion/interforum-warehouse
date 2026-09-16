@@ -8,6 +8,7 @@ export interface CategoryWithCount {
   name: string;
   description: string | null;
   image: string | null;
+  isTemporary: boolean;
   createdAt: Date;
   updatedAt: Date;
   furnitureCount: number;
@@ -28,11 +29,15 @@ export class CategoryRepository {
    */
   async findAllWithCounts(options: {
     search?: string;
+    temporary?: boolean;
     pagination?: PaginationParams;
   }): Promise<{ rows: CategoryWithCount[]; count: number }> {
     const where: WhereOptions = {};
     if (options.search) {
       (where as Record<string, unknown>).name = { [Op.iLike]: `%${options.search}%` };
+    }
+    if (typeof options.temporary === 'boolean') {
+      (where as Record<string, unknown>).isTemporary = options.temporary;
     }
 
     const total = await Category.count({ where });
@@ -85,7 +90,12 @@ export class CategoryRepository {
     return json;
   }
 
-  async create(data: { name: string; description?: string | null; image?: string | null }): Promise<Category> {
+  async create(data: {
+    name: string;
+    description?: string | null;
+    image?: string | null;
+    isTemporary?: boolean;
+  }): Promise<Category> {
     return Category.create(data);
   }
 
