@@ -52,7 +52,7 @@ export function AdminLayout() {
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
             <Warehouse className="h-4 w-4" />
           </span>
-          <span className="font-bold">E-Warehouse</span>
+          <span className="font-bold">Interforum Warehouse</span>
         </div>
         <nav className="flex-1 space-y-1 p-4">
           {NAV_ITEMS.map((item) => (

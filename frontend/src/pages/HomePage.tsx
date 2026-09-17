@@ -99,14 +99,6 @@ export function HomePage() {
 
   return (
     <div className="space-y-10">
-      {/* Заголовок */}
-      <section className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Категории мебели</h1>
-        <p className="max-w-2xl text-base text-muted-foreground">
-          Просматривайте склад по категориям. Количество позиций обновляется из базы данных в реальном времени.
-        </p>
-      </section>
-
       {/* Статистика */}
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         {statCards.map((s) => (

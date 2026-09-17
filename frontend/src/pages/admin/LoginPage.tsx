@@ -39,13 +39,12 @@ export function LoginPage() {
           <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-primary-foreground">
             <Warehouse className="h-6 w-6" />
           </span>
-          <h1 className="text-xl font-bold">E-Warehouse</h1>
+          <h1 className="text-xl font-bold">Interforum Warehouse</h1>
         </div>
 
         <Card>
           <CardHeader>
             <CardTitle>Вход</CardTitle>
-            <CardDescription>Войдите как гость для просмотра или как администратор.</CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={onSubmit} className="space-y-4">

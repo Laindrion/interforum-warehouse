@@ -23,7 +23,7 @@ export function PublicLayout() {
       </main>
       <footer className="border-t border-border py-6">
         <div className="container text-center text-sm text-muted-foreground">
-          E-Warehouse · Управление мебельным складом
+          Interforum Warehouse · Управление мебельным складом
         </div>
       </footer>
     </div>
